@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأستاذ محمد دخيل لأسرار اللغة العربية | المنصة التعليمية</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="منصة الأستاذ محمد دخيل لأسرار اللغة العربية: مكتبة مذكرات PDF حتى 3 جيجابايت واختبارات كويز تفاعلية لطلاب الصف التاسع في ليبيا (الاستفهام والنداء).">
+    <meta name="keywords" content="الأستاذ محمد دخيل, أسرار اللغة العربية, الصف التاسع ليبيا, الاستفهام, النداء, كويز لغة عربية, مذكرات PDF">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="الأستاذ محمد دخيل لأسرار اللغة العربية">
+    <meta property="og:description" content="مكتبة ملفات PDF واختبارات تفاعلية لطلاب اللغة العربية.">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="/assets/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/assets/fonts/cairo.css">
+    <link rel="stylesheet" href="/assets/fonts/amiri.css">
+    <link rel="stylesheet" href="/styles.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #fde68a 0%, #d4af37 55%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+        .upload-zone.dragover {
+            border-color: #d4af37;
+            background-color: rgba(212, 175, 55, 0.1);
+            transform: scale(1.01);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b48a1c; }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- ==================== الشريط العلوي الثابت (Navbar) ==================== -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/25 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold-300 via-gold-500 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <span class="font-amiri text-3xl font-bold text-navy-950 leading-none">ض</span>
+                    </div>
+                    <div>
+                        <h1 class="font-amiri text-xl sm:text-2xl font-bold text-white leading-tight group-hover:text-gold-300 transition-colors">
+                            الأستاذ محمد دخيل
+                        </h1>
+                        <p class="text-xs text-gold-400 font-semibold">لأسرار اللغة العربية</p>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
+                    <a href="#home" class="text-slate-200 hover:text-gold-300 transition-colors">الرئيسية</a>
+                    <a href="#library" class="text-slate-200 hover:text-gold-300 transition-colors">مكتبة الملفات</a>
+                    <a href="#quizzes" class="text-slate-200 hover:text-gold-300 transition-colors">الكويزات التفاعلية</a>
+                    <a href="#admin-dashboard" id="navAdminLink" class="hidden text-emerald-400 hover:text-emerald-300 transition-colors">
+                        <i class="fa-solid fa-gauge-high ml-1"></i>لوحة المعلم
+                    </a>
+                </nav>
+
+                <div class="flex items-center gap-3">
+                    <button id="teacherAuthBtn" onclick="handleAuthButton()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition-all duration-300 bg-navy-800 border-gold-500/40 text-gold-300 hover:bg-gold-500 hover:text-navy-950">
+                        <i id="teacherAuthIcon" class="fa-solid fa-lock"></i>
+                        <span id="teacherAuthText">دخول المعلم</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden text-gold-300 text-2xl p-2 rounded-lg hover:bg-navy-800" aria-label="القائمة">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-900 border-t border-gold-500/20 px-4 py-4 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-300 font-semibold">الرئيسية</a>
+            <a href="#library" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-300 font-semibold">مكتبة الملفات</a>
+            <a href="#quizzes" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-slate-200 hover:bg-navy-800 hover:text-gold-300 font-semibold">الكويزات التفاعلية</a>
+            <a href="#admin-dashboard" id="mobileAdminLink" onclick="toggleMobileMenu()" class="hidden px-3 py-2 rounded-lg text-emerald-400 hover:bg-navy-800 font-semibold">لوحة تحكم المعلم</a>
+        </div>
+    </header>
+
+    <!-- شريط تنبيه وضع المعلم -->
+    <div id="adminBanner" class="hidden bg-gradient-to-l from-emerald-800 to-navy-800 border-b border-emerald-500/40 text-white py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2 font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>وضع المعلم مفعّل — مرحباً أستاذ محمد دخيل</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="#admin-dashboard" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-xs transition-colors">لوحة التحكم</a>
+                <button onclick="logoutTeacher()" class="px-3 py-1 rounded-lg bg-red-600/80 hover:bg-red-600 font-bold text-xs transition-colors">خروج لوضع الطالب</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== القسم الرئيسي (Hero) ==================== -->
+    <section id="home" class="hero-pattern relative overflow-hidden py-16 sm:py-24 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/35 text-gold-300 text-sm font-semibold">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>المنصة الرسمية لطلاب الأستاذ محمد دخيل</span>
+                    </div>
+
+                    <h2 class="font-amiri text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                        الأستاذ <span class="gold-text">محمد دخيل</span>
+                        <br>
+                        لأسرار اللغة العربية
+                    </h2>
+
+                    <p class="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        مكتبة المذكرات الرقمية بصيغة PDF والاختبارات التفاعلية لطلاب اللغة العربية، مع تركيز خاص على مقرر الصف التاسع في ليبيا.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#library" class="px-7 py-3.5 rounded-xl bg-gradient-to-l from-gold-400 to-gold-600 text-navy-950 font-extrabold text-base sm:text-lg shadow-xl shadow-gold-500/20 hover:scale-105 transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-book-open"></i>
+                            تصفح المكتبة
+                        </a>
+                        <a href="#quizzes" class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base sm:text-lg shadow-xl shadow-emerald-900/30 hover:scale-105 transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            ابدأ كويز الآن
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-800/80 backdrop-blur-md border border-gold-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <p class="font-amiri text-2xl text-gold-300 text-center leading-relaxed border-b border-gold-500/20 pb-4">
+                            «تعلّموا العربية؛ فإنّها من دينكم ومفتاح فهم بيانكم»
+                        </p>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="bg-navy-900/80 p-4 rounded-2xl border border-slate-700">
+                                <div id="heroPdfCount" class="text-2xl sm:text-3xl font-black text-gold-400">0</div>
+                                <div class="text-xs text-slate-300 mt-1 font-semibold">ملف PDF</div>
+                            </div>
+                            <div class="bg-navy-900/80 p-4 rounded-2xl border border-slate-700">
+                                <div id="heroQuizCount" class="text-2xl sm:text-3xl font-black text-emerald-400">0</div>
+                                <div class="text-xs text-slate-300 mt-1 font-semibold">كويز تفاعلي</div>
+                            </div>
+                            <div class="bg-navy-900/80 p-4 rounded-2xl border border-slate-700">
+                                <div class="text-2xl sm:text-3xl font-black text-white">3GB</div>
+                                <div class="text-xs text-slate-300 mt-1 font-semibold">أقصى حجم</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 text-xs text-slate-300 bg-navy-900/60 py-2.5 px-4 rounded-xl">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                            <span>وضع الطالب للقراءة والتحميل وحل الاختبارات فقط</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== لوحة تحكم المعلم ==================== -->
+    <section id="admin-dashboard" class="hidden py-14 bg-slate-900 text-white border-b-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-emerald-400 text-sm font-bold"><i class="fa-solid fa-user-shield ml-1"></i>لوحة الإدارة الخاصة بالأستاذ محمد دخيل</span>
+                    <h2 class="font-amiri text-3xl sm:text-4xl font-bold mt-1">إدارة الملفات والكويزات</h2>
+                </div>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="openChangePinModal()" class="px-4 py-2 rounded-xl bg-navy-800 border border-gold-500/40 text-gold-300 hover:bg-navy-700 font-bold text-sm">
+                        <i class="fa-solid fa-key ml-1.5"></i>تغيير رمز الدخول
+                    </button>
+                    <button onclick="logoutTeacher()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm">
+                        <i class="fa-solid fa-right-from-bracket ml-1.5"></i>تسجيل الخروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- تبويبات لوحة المعلم -->
+            <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-700 pb-4">
+                <button onclick="switchAdminTab('upload-pdf')" id="tab-btn-upload-pdf" class="admin-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-gold-500 text-navy-950 transition-all">
+                    <i class="fa-solid fa-file-arrow-up ml-2"></i>رفع ملف PDF (حتى 3 جيجا)
+                </button>
+                <button onclick="switchAdminTab('create-quiz')" id="tab-btn-create-quiz" class="admin-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-800 text-slate-300 hover:bg-navy-700 transition-all">
+                    <i class="fa-solid fa-circle-plus ml-2"></i>إنشاء كويز جديد
+                </button>
+                <button onclick="switchAdminTab('code-quiz')" id="tab-btn-code-quiz" class="admin-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-800 text-slate-300 hover:bg-navy-700 transition-all">
+                    <i class="fa-solid fa-code ml-2"></i>إدخال كويز بالكود (JSON / JS)
+                </button>
+                <button onclick="switchAdminTab('manage-content')" id="tab-btn-manage-content" class="admin-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-800 text-slate-300 hover:bg-navy-700 transition-all">
+                    <i class="fa-solid fa-list-check ml-2"></i>إدارة وحذف المحتوى
+                </button>
+            </div>
+
+            <!-- التبويب 1: رفع PDF -->
+            <div id="admin-tab-upload-pdf" class="admin-tab-panel bg-white text-navy-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <div class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 text-sm flex items-start gap-3">
+                    <i class="fa-solid fa-circle-info text-amber-600 text-xl mt-0.5 shrink-0"></i>
+                    <div class="leading-relaxed">
+                        <strong>ملاحظة حول الملفات الكبيرة (3 GB):</strong> الرفع المباشر من الجهاز يعمل لمعاينته في الجلسة الحالية، ولإتاحته لجميع الطلاب بشكل دائم من أي جهاز يُفضّل استخدام <strong>«إضافة عبر رابط مباشر»</strong> (مثل Google Drive أو Cloudflare R2).
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button type="button" onclick="togglePdfSource('file')" id="srcFileBtn" class="px-4 py-2 rounded-xl font-bold text-sm bg-navy-900 text-gold-300">
+                        <i class="fa-solid fa-upload ml-1.5"></i>رفع ملف من جهازي (حتى 3 GB)
+                    </button>
+                    <button type="button" onclick="togglePdfSource('link')" id="srcLinkBtn" class="px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fa-solid fa-link ml-1.5"></i>إضافة عبر رابط مباشر (دائم لكل الأجهزة)
+                    </button>
+                </div>
+
+                <form id="pdfUploadForm" onsubmit="handlePdfSubmit(event)" class="space-y-5">
+                    <div id="pdfFileSourceBox">
+                        <div id="dropZone" class="upload-zone border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center cursor-pointer transition-all bg-slate-50 hover:border-gold-500">
+                            <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" class="hidden" onchange="onPdfSelected(this.files[0])">
+                            <div id="dropZonePrompt" onclick="document.getElementById('pdfFileInput').click()">
+                                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-3xl">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <p class="font-bold text-lg text-navy-900">اسحب ملف PDF وأفلته هنا أو اضغط للاختيار</p>
+                                <p class="text-sm text-slate-500 mt-1">الصيغة المسموحة: PDF فقط — الحد الأقصى: <strong class="text-navy-900">3 جيجابايت (3 GB)</strong></p>
+                            </div>
+                            <div id="selectedFileBox" class="hidden flex items-center justify-between bg-white p-4 rounded-xl border border-gold-500 shadow-sm">
+                                <div class="flex items-center gap-3 text-right overflow-hidden">
+                                    <i class="fa-solid fa-file-pdf text-3xl text-red-600 shrink-0"></i>
+                                    <div class="truncate">
+                                        <p id="selectedFileName" class="font-bold text-navy-900 truncate"></p>
+                                        <p id="selectedFileSize" class="text-xs text-slate-500"></p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="clearPdfSelection()" class="text-red-500 hover:bg-red-50 p-2 rounded-lg">
+                                    <i class="fa-solid fa-xmark text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pdfLinkSourceBox" class="hidden grid sm:grid-cols-3 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">رابط الملف المباشر *</label>
+                            <input type="url" id="pdfDirectUrl" placeholder="https://drive.google.com/file/d/..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">حجم الملف التقريبي</label>
+                            <input type="text" id="pdfManualSize" placeholder="مثال: 45 MB أو 1.2 GB" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">عنوان المذكرة / الملف *</label>
+                            <input type="text" id="pdfTitle" required placeholder="مثال: مذكرة الاستفهام والنداء للصف التاسع" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">التصنيف *</label>
+                            <select id="pdfCategory" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold-500 outline-none bg-white">
+                                <option value="النحو">النحو</option>
+                                <option value="البلاغة">البلاغة</option>
+                                <option value="الأدب">الأدب</option>
+                                <option value="الصرف">الصرف</option>
+                                <option value="مراجعات نهائية">مراجعات نهائية</option>
+                                <option value="اختبارات">اختبارات</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">وصف مختصر للملف</label>
+                        <textarea id="pdfDescription" rows="2" placeholder="نبذة بسيطة تساعد الطلاب على معرفة محتوى هذا الملف..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold-500 outline-none"></textarea>
+                    </div>
+
+                    <div id="uploadProgressBox" class="hidden space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div class="flex justify-between text-sm font-bold">
+                            <span id="uploadStatusText" class="text-navy-900"><i class="fa-solid fa-spinner fa-spin ml-2 text-gold-600"></i>جاري رفع الملف...</span>
+                            <span id="uploadProgressPercent" class="text-gold-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+                            <div id="uploadProgressBar" class="bg-gradient-to-l from-gold-400 to-emerald-500 h-3 rounded-full transition-all duration-150" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-extrabold text-lg shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        نشر الملف في المكتبة للطلاب
+                    </button>
+                </form>
+            </div>
+
+            <!-- التبويب 2: إنشاء كويز جديد -->
+            <div id="admin-tab-create-quiz" class="hidden admin-tab-panel bg-white text-navy-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <form id="createQuizForm" onsubmit="handleQuizPublish(event)" class="space-y-6">
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">عنوان الكويز *</label>
+                            <input type="text" id="quizTitleInput" required placeholder="مثال: اختبار في أسلوب النداء" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">التصنيف *</label>
+                            <select id="quizCategoryInput" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none bg-white">
+                                <option value="النحو">النحو</option>
+                                <option value="البلاغة">البلاغة</option>
+                                <option value="الأدب">الأدب</option>
+                                <option value="الصرف">الصرف</option>
+                                <option value="مراجعات نهائية">مراجعات نهائية</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1.5">المدة (بالدقائق) *</label>
+                            <input type="number" id="quizDurationInput" min="1" max="180" value="15" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-emerald-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-5">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-extrabold text-navy-900">أسئلة الاختبار</h3>
+                            <button type="button" onclick="addQuestionField()" class="px-4 py-2 rounded-xl bg-emerald-100 text-emerald-800 hover:bg-emerald-200 font-bold text-sm">
+                                <i class="fa-solid fa-plus ml-1"></i>إضافة سؤال آخر
+                            </button>
+                        </div>
+                        <div id="questionsBuilderList" class="space-y-4"></div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        نشر الكويز للطلاب الآن
+                    </button>
+                </form>
+            </div>
+
+            <!-- التبويب 3: إدخال كويز بالكود (JSON / JS) -->
+            <div id="admin-tab-code-quiz" class="hidden admin-tab-panel bg-white text-navy-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-navy-900 flex items-center gap-2">
+                            <i class="fa-solid fa-code text-gold-600"></i>إدخال كويز بالكود (JSON / JS)
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-1">الصق كود الكويز بصيغة JSON أو كائن JavaScript (أو مصفوفة أسئلة)، ثم تحقق وعاين واحفظه مباشرة.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="loadCodeQuizTemplate()" class="px-4 py-2 rounded-xl bg-navy-900 text-gold-300 hover:bg-navy-800 font-bold text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles ml-1.5"></i>قالب جاهز سريع
+                        </button>
+                        <button type="button" onclick="clearCodeQuizInput()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold text-sm">
+                            تفريغ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">عنوان افتراضي (إن لم يوجد في الكود)</label>
+                        <input type="text" id="codeQuizFallbackTitle" placeholder="اختبار مستورد بالكود" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف الافتراضي</label>
+                        <select id="codeQuizFallbackCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm bg-white">
+                            <option value="النحو">النحو</option>
+                            <option value="البلاغة">البلاغة</option>
+                            <option value="الأدب">الأدب</option>
+                            <option value="الصرف">الصرف</option>
+                            <option value="مراجعات نهائية">مراجعات نهائية</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">المدة الافتراضية (دقائق)</label>
+                        <input type="number" id="codeQuizFallbackDuration" min="1" max="180" value="15" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">كود الكويز (JSON Object أو JS Object أو Array of Questions)</label>
+                    <textarea id="quizCodeTextarea" rows="12" dir="ltr" spellcheck="false" class="w-full p-4 rounded-2xl bg-navy-950 text-emerald-300 font-mono text-xs sm:text-sm border border-slate-700 focus:border-gold-500 outline-none leading-relaxed" placeholder='{
+  "title": "اختبار الاستفهام والنداء",
+  "category": "النحو",
+  "duration": 15,
+  "questions": [
+    {
+      "text": "نص السؤال",
+      "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
+      "correct": 1,
+      "explanation": "توضيح الإجابة"
+    }
+  ]
+}'></textarea>
+                </div>
+
+                <div id="codeValidationFeedback" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button type="button" onclick="validateAndPreviewCodeQuiz()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-check"></i>تحقق ومعاينة الكود
+                    </button>
+                    <button type="button" onclick="saveCodeQuizToList()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i>حفظ وإضافة إلى الكويزات
+                    </button>
+                </div>
+
+                <!-- منطقة المعاينة -->
+                <div id="codeQuizPreviewBox" class="hidden border-t border-slate-200 pt-5 space-y-3">
+                    <h4 class="font-extrabold text-navy-900 text-base">معاينة الكويز قبل الحفظ:</h4>
+                    <div id="codeQuizPreviewContent" class="space-y-3 max-h-96 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- التبويب 4: إدارة المحتوى -->
+            <div id="admin-tab-manage-content" class="hidden admin-tab-panel bg-white text-navy-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-8">
+                <div>
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-file-pdf text-red-600"></i>ملفات الـ PDF المنشورة
+                    </h3>
+                    <div id="adminPdfList" class="space-y-3"></div>
+                </div>
+                <div class="border-t border-slate-200 pt-6">
+                    <h3 class="text-xl font-extrabold text-navy-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-emerald-600"></i>الكويزات المنشورة
+                    </h3>
+                    <div id="adminQuizList" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم مكتبة الملفات (للطلاب) ==================== -->
+    <section id="library" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
+            <span class="text-gold-600 font-bold text-sm">موارد تعليمية معتمدة</span>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-navy-900">مكتبة ملفات PDF</h2>
+            <p class="text-slate-600">تصفح المذكرات والملفات التي يرفعها الأستاذ محمد دخيل، وقم بمعاينتها أو تحميلها مباشرة.</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-8 flex flex-col lg:flex-row gap-4 items-center justify-between">
+            <div class="relative w-full lg:w-96">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" id="pdfSearchInput" oninput="renderPdfLibrary()" placeholder="ابحث باسم المذكرة أو الموضوع..." class="w-full pr-11 pl-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-gold-500 outline-none">
+            </div>
+            <div class="flex flex-wrap gap-2 justify-center" id="pdfFilterPills"></div>
+        </div>
+
+        <div id="pdfLibraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="pdfEmptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-dashed border-slate-300">
+            <i class="fa-regular fa-folder-open text-5xl text-slate-300 mb-3"></i>
+            <h3 class="text-lg font-bold text-slate-700">لا توجد ملفات مطابقة للبحث</h3>
+            <p class="text-sm text-slate-500 mt-1">جرّب البحث بكلمة أخرى أو اختر تصنيف «الكل».</p>
+        </div>
+    </section>
+
+    <!-- ==================== قسم الكويزات التفاعلية (للطلاب) ==================== -->
+    <section id="quizzes" class="py-16 sm:py-20 bg-slate-100/80 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-2">
+                <span class="text-emerald-600 font-bold text-sm">اختبر فهمك فوراً</span>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-navy-900">الكويزات والاختبارات التفاعلية</h2>
+                <p class="text-slate-600">اختر الاختبار المطلوب، أجب عن الأسئلة قبل انتهاء الوقت، واحصل على نتيجتك مع التصحيح والتفسير فوراً.</p>
+            </div>
+
+            <div id="quizzesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <h3 class="font-amiri text-2xl font-bold text-gold-300">الأستاذ محمد دخيل لأسرار اللغة العربية</h3>
+            <p class="text-sm">جميع الحقوق محفوظة &copy; <span id="yearNow"></span> — منصة تعليمية متكاملة للملفات والكويزات التفاعلية</p>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة دخول المعلم (بدون تلميح أو placeholder يكشف الرمز) ==================== -->
+    <div id="teacherLoginModal" class="hidden fixed inset-0 z-[100] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 left-5 text-slate-400 hover:text-navy-900 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-3xl">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-navy-900">دخول المعلم</h3>
+                <p class="text-sm text-slate-500 mt-1">أدخل رمز الدخول الخاص بالأستاذ محمد دخيل</p>
+            </div>
+            <form onsubmit="submitTeacherPin(event)" class="space-y-4">
+                <input type="password" id="pinInput" inputmode="numeric" required class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-gold-500 outline-none text-center text-2xl tracking-[0.5em] font-bold">
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-extrabold text-lg transition-colors">
+                    دخول إلى لوحة المعلم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تغيير رمز الدخول ==================== -->
+    <div id="changePinModal" class="hidden fixed inset-0 z-[105] bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative">
+            <button onclick="document.getElementById('changePinModal').classList.add('hidden')" class="absolute top-5 left-5 text-slate-400 hover:text-navy-900 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-xl font-extrabold text-navy-900 mb-4 text-center">تغيير رمز دخول المعلم</h3>
+            <form onsubmit="saveNewPin(event)" class="space-y-4">
+                <input type="password" id="newPinInput" placeholder="أدخل الرمز الجديد (4 أرقام أو أكثر)" minlength="4" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-gold-500 outline-none text-center text-lg font-bold">
+                <button type="submit" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-extrabold">حفظ الرمز الجديد</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة معاينة PDF ==================== -->
+    <div id="pdfPreviewModal" class="hidden fixed inset-0 z-[100] bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-4xl w-full h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="previewTitle" class="font-bold text-lg truncate">معاينة الملف</h3>
+                <button onclick="closePdfPreview()" class="text-slate-300 hover:text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="previewBody" class="flex-1 bg-slate-100 flex items-center justify-center p-4 overflow-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة الكويز التفاعلي ==================== -->
+    <div id="quizRunnerModal" class="hidden fixed inset-0 z-[110] bg-navy-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between gap-4 shrink-0">
+                <div class="truncate">
+                    <h3 id="activeQuizTitle" class="font-bold text-lg sm:text-xl truncate">عنوان الكويز</h3>
+                    <p id="activeQuizMeta" class="text-xs text-gold-300 mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div id="quizTimerBadge" class="bg-emerald-600/30 border border-emerald-400/50 text-emerald-300 px-3 py-1.5 rounded-xl font-bold text-sm flex items-center gap-1.5">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="quizTimerDisplay">00:00</span>
+                    </div>
+                    <button onclick="closeQuizRunner()" class="text-slate-300 hover:text-white text-2xl" title="إغلاق الاختبار">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="w-full bg-slate-200 h-2 shrink-0">
+                <div id="quizProgressBar" class="bg-emerald-500 h-2 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="quizRunnerBody" class="p-6 overflow-y-auto flex-1"></div>
+
+            <div id="quizRunnerFooter" class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex items-center justify-between shrink-0"></div>
+        </div>
+    </div>
+
+    <!-- ==================== إشعار Toast ==================== -->
+    <div id="toastBox" class="hidden fixed bottom-6 left-6 z-[150] px-5 py-3.5 rounded-2xl shadow-2xl text-white font-bold flex items-center gap-3 text-sm">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-lg"></i>
+        <span id="toastMsg"></span>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = {
+            PIN: 'md_arabic_pin',
+            PDFS: 'md_arabic_pdfs',
+            QUIZZES: 'md_arabic_quizzes'
+        };
+        const DEFAULT_PIN = '20112011';
+        const MAX_PDF_BYTES = 3 * 1024 * 1024 * 1024;
+        const CATEGORIES = ['الكل', 'النحو', 'البلاغة', 'الأدب', 'الصرف', 'مراجعات نهائية', 'اختبارات'];
+
+        let isTeacher = false;
+        let currentPdfFilter = 'الكل';
+        let pdfSourceMode = 'file';
+        let selectedLocalPdf = null;
+        let sessionBlobUrls = {};
+
+        let activeQuiz = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let remainingSeconds = 0;
+
+        const DEFAULT_PDFS = [
+            {
+                id: 'pdf-1',
+                title: 'المذكرة الذهبية في الاستفهام والنداء — الصف التاسع',
+                category: 'النحو',
+                desc: 'شرح مبسط لأدوات الاستفهام وأنواع المنادى مع تدريبات إعرابية محلولة.',
+                size: '18.4 MB',
+                date: '2026-12-20',
+                url: ''
+            },
+            {
+                id: 'pdf-2',
+                title: 'أسرار البلاغة العربية (البيان والبديع)',
+                category: 'البلاغة',
+                desc: 'ملخص مركز للتشبيه والاستعارة والكناية والمحسنات البديعية.',
+                size: '12.1 MB',
+                date: '2026-12-22',
+                url: ''
+            },
+            {
+                id: 'pdf-3',
+                title: 'مراجعة ليلة الامتحان في النحو والصرف',
+                category: 'مراجعات نهائية',
+                desc: 'أهم الأسئلة المتوقعة وتدريبات شاملة مع نموذج إجابة كامل.',
+                size: '29.5 MB',
+                date: '2026-12-25',
+                url: ''
+            }
+        ];
+
+        const DEFAULT_QUIZZES = [
+            {
+                id: 'quiz-libya-g9-istifham-nida',
+                title: 'كويز الصف التاسع (ليبيا): الاستفهام والنداء',
+                category: 'النحو',
+                duration: 15,
+                questions: [
+                    {
+                        text: 'ما إعراب اسم الاستفهام (مَن) في جملة: «مَن كتب الدرسَ؟»',
+                        options: ['مفعول به منصوب', 'مبتدأ مرفوع', 'خبر مقدم', 'حال منصوبة'],
+                        correct: 1,
+                        explanation: 'اسم الاستفهام (مَن) مبني على السكون في محل رفع مبتدأ لأنه تلاه فعل تام.'
+                    },
+                    {
+                        text: '«ألم يحضر الطالبُ؟» — إذا أردت الإثبات (أنه حضر) تقول:',
+                        options: ['نعم', 'لا', 'بلى', 'كلا'],
+                        correct: 2,
+                        explanation: 'يُجاب عن الاستفهام المنفي في حالة الإثبات بحرف الجواب (بلى).'
+                    },
+                    {
+                        text: '«بِمَ تفكر؟» — حُذفت ألف (ما) الاستفهامية لأنها:',
+                        options: ['جاءت مفعولاً به', 'سُبقت بحرف جر', 'جاءت مبتدأ', 'للتخفيف فقط'],
+                        correct: 1,
+                        explanation: 'تُحذف ألف (ما) الاستفهامية إذا سُبقت بحرف جر مثل: بِمَ، لِمَ، علامَ.'
+                    },
+                    {
+                        text: '«يا طرابلسُ، دمتِ سالمةً» — نوع المنادى:',
+                        options: ['نكرة مقصودة', 'علم مفرد', 'مضاف', 'شبيه بالمضاف'],
+                        correct: 1,
+                        explanation: '(طرابلسُ) علم مفرد مبني على الضم في محل نصب.'
+                    },
+                    {
+                        text: '«يا طالبَ العلمِ، اجتهدْ» — نوع المنادى وإعرابه:',
+                        options: ['علم مفرد مبني', 'مضاف منصوب وعلامة نصبه الفتحة', 'نكرة غير مقصودة منصوب', 'شبيه بالمضاف مرفوع'],
+                        correct: 1,
+                        explanation: 'المنادى المضاف معرب منصوب، و(العلمِ) مضاف إليه مجرور.'
+                    },
+                    {
+                        text: '«يا طالباً، انتبهْ» (موجّهة إلى طالب غير معيّن) — نوع المنادى:',
+                        options: ['نكرة مقصودة', 'نكرة غير مقصودة', 'مضاف', 'علم مفرد'],
+                        correct: 1,
+                        explanation: 'النكرة غير المقصودة معربة منصوبة وتدل على غير معيّن.'
+                    }
+                ]
+            }
+        ];
+
+        const QUICK_CODE_TEMPLATE = {
+            title: 'اختبار سريع في النداء — الصف التاسع',
+            category: 'النحو',
+            duration: 10,
+            questions: [
+                {
+                    text: 'ما حكم المنادى (العلم المفرد)؟',
+                    options: ['منصوب دائماً', 'مبني على ما يُرفع به في محل نصب', 'مجرور بالكسرة', 'مرفوع دون محل'],
+                    correct: 1,
+                    explanation: 'يُبنى العلم المفرد على ما يُرفع به (الضمة، الألف، الواو) في محل نصب.'
+                },
+                {
+                    text: '«يا أيها الطالبُ» — تُعرب (الطالبُ):',
+                    options: ['منادى منصوب', 'نعتاً مرفوعاً (أو بدلاً)', 'مضافاً إليه', 'حالاً منصوبة'],
+                    correct: 1,
+                    explanation: 'الاسم المعرّف بأل بعد (أيها) يُعرب نعتاً مرفوعاً أو بدلاً.'
+                }
+            ]
+        };
+
+        let pdfs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PDFS)) || DEFAULT_PDFS;
+        let quizzes = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUIZZES)) || DEFAULT_QUIZZES;
+
+        document.getElementById('yearNow').textContent = new Date().getFullYear();
+        renderFilterPills();
+        renderPdfLibrary();
+        renderQuizzes();
+        updateStats();
+        setupDragAndDrop();
+        addQuestionField();
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEYS.PDFS, JSON.stringify(pdfs));
+            localStorage.setItem(STORAGE_KEYS.QUIZZES, JSON.stringify(quizzes));
+            updateStats();
+        }
+
+        function updateStats() {
+            document.getElementById('heroPdfCount').textContent = pdfs.length;
+            document.getElementById('heroQuizCount').textContent = quizzes.length;
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toastBox');
+            const icon = document.getElementById('toastIcon');
+            document.getElementById('toastMsg').textContent = msg;
+            box.className = `fixed bottom-6 left-6 z-[150] px-5 py-3.5 rounded-2xl shadow-2xl text-white font-bold flex items-center gap-3 text-sm ${
+                type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-600' : 'bg-emerald-600'
+            }`;
+            icon.className = type === 'error' ? 'fa-solid fa-circle-xmark text-lg' : 'fa-solid fa-circle-check text-lg';
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3800);
+        }
+
+        // ==================== دخول المعلم ====================
+        function getSavedPin() {
+            return localStorage.getItem(STORAGE_KEYS.PIN) || DEFAULT_PIN;
+        }
+
+        function handleAuthButton() {
+            if (isTeacher) {
+                document.getElementById('admin-dashboard').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                document.getElementById('teacherLoginModal').classList.remove('hidden');
+                document.getElementById('pinInput').value = '';
+                setTimeout(() => document.getElementById('pinInput').focus(), 100);
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('teacherLoginModal').classList.add('hidden');
+        }
+
+        function submitTeacherPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('pinInput').value.trim();
+            if (entered === getSavedPin()) {
+                isTeacher = true;
+                closeLoginModal();
+                updateTeacherUI();
+                showToast('مرحباً بك أستاذ محمد دخيل! تم تفعيل وضع المعلم.');
+                document.getElementById('admin-dashboard').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showToast('رمز الدخول غير صحيح، حاول مرة أخرى.', 'error');
+            }
+        }
+
+        function logoutTeacher() {
+            isTeacher = false;
+            updateTeacherUI();
+            showToast('تم الخروج والعودة إلى وضع الطالب.');
+        }
+
+        function updateTeacherUI() {
+            const dashboard = document.getElementById('admin-dashboard');
+            const banner = document.getElementById('adminBanner');
+            const navLink = document.getElementById('navAdminLink');
+            const mobLink = document.getElementById('mobileAdminLink');
+            const btnText = document.getElementById('teacherAuthText');
+            const btnIcon = document.getElementById('teacherAuthIcon');
+
+            if (isTeacher) {
+                dashboard.classList.remove('hidden');
+                banner.classList.remove('hidden');
+                navLink.classList.remove('hidden');
+                mobLink.classList.remove('hidden');
+                btnText.textContent = 'لوحة المعلم';
+                btnIcon.className = 'fa-solid fa-unlock';
+                renderAdminManageLists();
+            } else {
+                dashboard.classList.add('hidden');
+                banner.classList.add('hidden');
+                navLink.classList.add('hidden');
+                mobLink.classList.add('hidden');
+                btnText.textContent = 'دخول المعلم';
+                btnIcon.className = 'fa-solid fa-lock';
+            }
+        }
+
+        function openChangePinModal() {
+            document.getElementById('changePinModal').classList.remove('hidden');
+            document.getElementById('newPinInput').value = '';
+        }
+
+        function saveNewPin(e) {
+            e.preventDefault();
+            const np = document.getElementById('newPinInput').value.trim();
+            if (np.length < 4) return;
+            localStorage.setItem(STORAGE_KEYS.PIN, np);
+            document.getElementById('changePinModal').classList.add('hidden');
+            showToast('تم تحديث رمز دخول المعلم بنجاح.');
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+                b.className = 'admin-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-800 text-slate-300 hover:bg-navy-700 transition-all';
+            });
+            document.getElementById(`tab-btn-${tabName}`).className = 'admin-tab-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-gold-500 text-navy-950 transition-all';
+            if (tabName === 'manage-content') renderAdminManageLists();
+        }
+
+        // ==================== مكتبة PDF ====================
+        function renderFilterPills() {
+            const container = document.getElementById('pdfFilterPills');
+            container.innerHTML = CATEGORIES.map(cat => `
+                <button onclick="setPdfFilter('${cat}')" class="px-4 py-2 rounded-xl text-sm font-bold transition-all ${
+                    currentPdfFilter === cat
+                        ? 'bg-navy-900 text-gold-300 shadow-sm'
+                        : 'bg-slate-100 text-slate-700 hover:bg-gold-100'
+                }">${cat}</button>
+            `).join('');
+        }
+
+        function setPdfFilter(cat) {
+            currentPdfFilter = cat;
+            renderFilterPills();
+            renderPdfLibrary();
+        }
+
+        function renderPdfLibrary() {
+            const query = (document.getElementById('pdfSearchInput').value || '').trim().toLowerCase();
+            const grid = document.getElementById('pdfLibraryGrid');
+            const empty = document.getElementById('pdfEmptyState');
+
+            const filtered = pdfs.filter(item => {
+                const matchCat = currentPdfFilter === 'الكل' || item.category === currentPdfFilter;
+                const matchText = item.title.toLowerCase().includes(query) || (item.desc || '').toLowerCase().includes(query);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="glass-card rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-navy-900 text-gold-300">${item.category}</span>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-navy-900 leading-snug mb-2">${item.title}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.desc || 'مذكرة تعليمية بصيغة PDF.'}</p>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3 mb-4">
+                            <span><i class="fa-solid fa-hard-drive ml-1 text-gold-600"></i>${item.size}</span>
+                            <span><i class="fa-regular fa-calendar ml-1"></i>${item.date}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="previewPdf('${item.id}')" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-eye"></i>معاينة
+                            </button>
+                            <button onclick="downloadPdf('${item.id}')" class="py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-300 font-bold text-sm transition-colors flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-download"></i>تحميل
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function getPdfUrl(item) {
+            return sessionBlobUrls[item.id] || item.url || '';
+        }
+
+        function previewPdf(id) {
+            const item = pdfs.find(p => p.id === id);
+            if (!item) return;
+            const url = getPdfUrl(item);
+            document.getElementById('previewTitle').textContent = item.title;
+            const body = document.getElementById('previewBody');
+            if (url) {
+                body.innerHTML = `<iframe src="${url}" class="w-full h-full rounded-xl border border-slate-200 bg-white"></iframe>`;
+            } else {
+                body.innerHTML = `
+                    <div class="text-center max-w-md space-y-3 p-6 bg-white rounded-2xl shadow-sm">
+                        <i class="fa-solid fa-file-pdf text-6xl text-red-500"></i>
+                        <h4 class="font-bold text-lg text-navy-900">${item.title}</h4>
+                        <p class="text-sm text-slate-600">هذا ملف نموذجي للعرض. عند رفع ملف PDF حقيقي أو إضافة رابط مباشر من لوحة المعلم ستظهر المعاينة الكاملة هنا.</p>
+                    </div>`;
+            }
+            document.getElementById('pdfPreviewModal').classList.remove('hidden');
+        }
+
+        function closePdfPreview() {
+            document.getElementById('pdfPreviewModal').classList.add('hidden');
+            document.getElementById('previewBody').innerHTML = '';
+        }
+
+        function downloadPdf(id) {
+            const item = pdfs.find(p => p.id === id);
+            if (!item) return;
+            const url = getPdfUrl(item);
+            if (url) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.download = `${item.title}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                showToast('بدأ تحميل الملف.');
+            } else {
+                showToast('هذا ملف نموذجي تجريبي — ارفع ملف PDF أو أضف رابطاً مباشراً من لوحة المعلم.', 'warning');
+            }
+        }
+
+        function togglePdfSource(mode) {
+            pdfSourceMode = mode;
+            const fileBox = document.getElementById('pdfFileSourceBox');
+            const linkBox = document.getElementById('pdfLinkSourceBox');
+            const fileBtn = document.getElementById('srcFileBtn');
+            const linkBtn = document.getElementById('srcLinkBtn');
+
+            if (mode === 'file') {
+                fileBox.classList.remove('hidden');
+                linkBox.classList.add('hidden');
+                fileBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-navy-900 text-gold-300';
+                linkBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200';
+            } else {
+                fileBox.classList.add('hidden');
+                linkBox.classList.remove('hidden');
+                linkBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-navy-900 text-gold-300';
+                fileBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm bg-slate-100 text-slate-700 hover:bg-slate-200';
+            }
+        }
+
+        function setupDragAndDrop() {
+            const dz = document.getElementById('dropZone');
+            ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => {
+                e.preventDefault(); dz.classList.add('dragover');
+            }));
+            ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => {
+                e.preventDefault(); dz.classList.remove('dragover');
+            }));
+            dz.addEventListener('drop', e => {
+                if (e.dataTransfer.files.length > 0) onPdfSelected(e.dataTransfer.files[0]);
+            });
+        }
+
+        function formatBytes(bytes) {
+            if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+            if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+            return (bytes / 1024).toFixed(1) + ' KB';
+        }
+
+        function onPdfSelected(file) {
+            if (!file) return;
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                showToast('يُسمح فقط برفع ملفات بصيغة PDF.', 'error');
+                return;
+            }
+            if (file.size > MAX_PDF_BYTES) {
+                showToast('حجم الملف يتجاوز الحد الأقصى المسموح به (3 جيجابايت).', 'error');
+                return;
+            }
+            selectedLocalPdf = file;
+            document.getElementById('selectedFileName').textContent = file.name;
+            document.getElementById('selectedFileSize').textContent = `الحجم: ${formatBytes(file.size)}`;
+            document.getElementById('dropZonePrompt').classList.add('hidden');
+            document.getElementById('selectedFileBox').classList.remove('hidden');
+            if (!document.getElementById('pdfTitle').value) {
+                document.getElementById('pdfTitle').value = file.name.replace(/\.pdf$/i, '');
+            }
+        }
+
+        function clearPdfSelection() {
+            selectedLocalPdf = null;
+            document.getElementById('pdfFileInput').value = '';
+            document.getElementById('dropZonePrompt').classList.remove('hidden');
+            document.getElementById('selectedFileBox').classList.add('hidden');
+        }
+
+        function handlePdfSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('pdfTitle').value.trim();
+            const category = document.getElementById('pdfCategory').value;
+            const desc = document.getElementById('pdfDescription').value.trim();
+
+            if (pdfSourceMode === 'link') {
+                const url = document.getElementById('pdfDirectUrl').value.trim();
+                const size = document.getElementById('pdfManualSize').value.trim() || 'رابط مباشر';
+                if (!url) {
+                    showToast('يرجى إدخال الرابط المباشر للملف.', 'error');
+                    return;
+                }
+                pdfs.unshift({
+                    id: 'pdf-' + Date.now(),
+                    title, category, desc, size,
+                    date: new Date().toISOString().split('T')[0],
+                    url
+                });
+                saveData();
+                renderPdfLibrary();
+                document.getElementById('pdfUploadForm').reset();
+                showToast('تم نشر رابط الملف في المكتبة بنجاح!');
+                return;
+            }
+
+            if (!selectedLocalPdf) {
+                showToast('يرجى اختيار ملف PDF أولاً.', 'error');
+                return;
+            }
+
+            const progressBox = document.getElementById('uploadProgressBox');
+            const progressBar = document.getElementById('uploadProgressBar');
+            const progressPercent = document.getElementById('uploadProgressPercent');
+            const statusText = document.getElementById('uploadStatusText');
+            progressBox.classList.remove('hidden');
+
+            let pct = 0;
+            const totalSizeLabel = formatBytes(selectedLocalPdf.size);
+            const interval = setInterval(() => {
+                pct += 10;
+                const uploaded = formatBytes((selectedLocalPdf.size * Math.min(pct, 100)) / 100);
+                progressBar.style.width = `${Math.min(pct, 100)}%`;
+                progressPercent.textContent = `${Math.min(pct, 100)}%`;
+                statusText.innerHTML = `<i class="fa-solid fa-spinner fa-spin ml-2 text-gold-600"></i>تم رفع ${uploaded} من أصل ${totalSizeLabel}...`;
+
+                if (pct >= 100) {
+                    clearInterval(interval);
+                    const id = 'pdf-' + Date.now();
+                    sessionBlobUrls[id] = URL.createObjectURL(selectedLocalPdf);
+                    pdfs.unshift({
+                        id, title, category, desc,
+                        size: totalSizeLabel,
+                        date: new Date().toISOString().split('T')[0],
+                        url: ''
+                    });
+                    saveData();
+                    renderPdfLibrary();
+                    clearPdfSelection();
+                    document.getElementById('pdfUploadForm').reset();
+                    setTimeout(() => progressBox.classList.add('hidden'), 800);
+                    showToast('تم رفع ملف PDF ونشره في المكتبة بنجاح!');
+                }
+            }, 140);
+        }
+
+        // ==================== عرض وحل الكويزات ====================
+        function renderQuizzes() {
+            const grid = document.getElementById('quizzesGrid');
+            if (quizzes.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-dashed border-slate-300 text-slate-500">لا توجد كويزات منشورة حالياً.</div>`;
+                return;
+            }
+            grid.innerHTML = quizzes.map(q => `
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">${q.category}</span>
+                            <span class="text-xs font-bold text-slate-500"><i class="fa-regular fa-clock ml-1 text-gold-600"></i>${q.duration} دقائق</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-2">${q.title}</h3>
+                        <p class="text-sm text-slate-600 mb-5"><i class="fa-solid fa-list-ol ml-1.5 text-emerald-600"></i>عدد الأسئلة: <strong>${q.questions.length}</strong> أسئلة اختيار من متعدد</p>
+                    </div>
+                    <button onclick="startQuiz('${q.id}')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-play"></i>ابدأ الاختبار الآن
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function startQuiz(quizId) {
+            activeQuiz = quizzes.find(q => q.id === quizId);
+            if (!activeQuiz) return;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(activeQuiz.questions.length).fill(null);
+            remainingSeconds = activeQuiz.duration * 60;
+
+            document.getElementById('activeQuizTitle').textContent = activeQuiz.title;
+            document.getElementById('activeQuizMeta').textContent = `${activeQuiz.category} • ${activeQuiz.questions.length} أسئلة`;
+            document.getElementById('quizRunnerModal').classList.remove('hidden');
+
+            startQuizTimer();
+            renderCurrentQuestion();
+        }
+
+        function startQuizTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(Math.max(0, remainingSeconds) / 60)).padStart(2, '0');
+            const s = String(Math.max(0, remainingSeconds) % 60).padStart(2, '0');
+            document.getElementById('quizTimerDisplay').textContent = `${m}:${s}`;
+        }
+
+        function renderCurrentQuestion() {
+            const q = activeQuiz.questions[currentQuestionIndex];
+            const total = activeQuiz.questions.length;
+            const pct = ((currentQuestionIndex + 1) / total) * 100;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+            document.getElementById('quizRunnerBody').innerHTML = `
+                <div class="space-y-5">
+                    <div class="text-sm font-bold text-emerald-700">السؤال ${currentQuestionIndex + 1} من ${total}</div>
+                    <h4 class="text-xl sm:text-2xl font-bold text-navy-900 leading-relaxed">${q.text}</h4>
+                    <div class="space-y-3 pt-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="selectQuizAnswer(${idx})" class="w-full text-right p-4 rounded-2xl border-2 transition-all font-bold flex items-center gap-3 ${
+                                userAnswers[currentQuestionIndex] === idx
+                                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900'
+                                    : 'border-slate-200 hover:border-gold-400 bg-white text-slate-800'
+                            }">
+                                <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0 ${
+                                    userAnswers[currentQuestionIndex] === idx ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
+                                }">${idx + 1}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('quizRunnerFooter').innerHTML = `
+                <button onclick="prevQuestion()" ${currentQuestionIndex === 0 ? 'disabled' : ''} class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-bold disabled:opacity-40">السابق</button>
+                ${currentQuestionIndex < total - 1
+                    ? `<button onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-navy-900 text-gold-300 font-bold">السؤال التالي</button>`
+                    : `<button onclick="finishQuiz()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">إنهاء وعرض النتيجة</button>`
+                }
+            `;
+        }
+
+        function selectQuizAnswer(idx) {
+            userAnswers[currentQuestionIndex] = idx;
+            renderCurrentQuestion();
+        }
+        function nextQuestion() {
+            if (currentQuestionIndex < activeQuiz.questions.length - 1) {
+                currentQuestionIndex++;
+                renderCurrentQuestion();
+            }
+        }
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            let correctCount = 0;
+            activeQuiz.questions.forEach((q, i) => {
+                if (userAnswers[i] === q.correct) correctCount++;
+            });
+            const total = activeQuiz.questions.length;
+            const percent = Math.round((correctCount / total) * 100);
+            const feedback = percent >= 90 ? 'ممتاز جداً! أحسنت يا بطل اللغة العربية.' :
+                             percent >= 70 ? 'جيد جداً! مستوى رائع واستمر في التفوق.' :
+                             'بداية طيبة! راجع الملاحظات بالأسفل وحاول مرة أخرى.';
+
+            document.getElementById('quizProgressBar').style.width = '100%';
+            document.getElementById('quizRunnerBody').innerHTML = `
+                <div class="text-center mb-8 p-6 rounded-3xl bg-slate-50 border border-slate-200">
+                    <div class="text-5xl font-black ${percent >= 70 ? 'text-emerald-600' : 'text-amber-600'} mb-2">${percent}%</div>
+                    <h4 class="text-xl font-extrabold text-navy-900">${feedback}</h4>
+                    <p class="text-slate-600 mt-1">أجبت بشكل صحيح على <strong>${correctCount}</strong> من أصل <strong>${total}</strong> أسئلة.</p>
+                </div>
+                <div class="space-y-4">
+                    <h5 class="font-extrabold text-navy-900 text-lg">مراجعة الإجابات والتفسير:</h5>
+                    ${activeQuiz.questions.map((q, i) => {
+                        const isRight = userAnswers[i] === q.correct;
+                        return `
+                            <div class="p-4 rounded-2xl border ${isRight ? 'border-emerald-300 bg-emerald-50/60' : 'border-red-300 bg-red-50/60'}">
+                                <p class="font-bold text-navy-900 mb-2">${i + 1}. ${q.text}</p>
+                                <p class="text-sm font-semibold ${isRight ? 'text-emerald-800' : 'text-red-700'}">
+                                    إجابتك: ${userAnswers[i] !== null ? q.options[userAnswers[i]] : 'لم تُجب'}
+                                    ${!isRight ? ` — الإجابة الصحيحة: <strong>${q.options[q.correct]}</strong>` : ' <i class="fa-solid fa-check mr-1"></i>'}
+                                </p>
+                                ${q.explanation ? `<p class="text-xs text-slate-700 mt-2 bg-white/80 p-2 rounded-lg"><strong>التوضيح:</strong> ${q.explanation}</p>` : ''}
+                            </div>`;
+                    }).join('')}
+                </div>
+            `;
+            document.getElementById('quizRunnerFooter').innerHTML = `
+                <button onclick="startQuiz('${activeQuiz.id}')" class="px-5 py-2.5 rounded-xl bg-navy-900 text-gold-300 font-bold">إعادة الاختبار</button>
+                <button onclick="closeQuizRunner()" class="px-5 py-2.5 rounded-xl bg-slate-200 text-slate-800 font-bold">إغلاق</button>
+            `;
+        }
+
+        function closeQuizRunner() {
+            clearInterval(timerInterval);
+            document.getElementById('quizRunnerModal').classList.add('hidden');
+        }
+
+        // ==================== إنشاء كويز بالواجهة ====================
+        function addQuestionField() {
+            const list = document.getElementById('questionsBuilderList');
+            const idx = list.children.length + 1;
+            const div = document.createElement('div');
+            div.className = 'question-item p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative';
+            div.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-bold text-navy-900 text-sm">السؤال رقم ${idx}</span>
+                    ${idx > 1 ? `<button type="button" onclick="this.closest('.question-item').remove()" class="text-red-500 text-sm font-bold hover:underline">حذف السؤال</button>` : ''}
+                </div>
+                <input type="text" class="q-text w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white outline-none" required placeholder="اكتب نص السؤال هنا...">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <input type="text" class="q-opt px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none text-sm" required placeholder="الخيار 1">
+                    <input type="text" class="q-opt px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none text-sm" required placeholder="الخيار 2">
+                    <input type="text" class="q-opt px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none text-sm" required placeholder="الخيار 3">
+                    <input type="text" class="q-opt px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none text-sm" required placeholder="الخيار 4">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <select class="q-correct px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none text-sm font-bold">
+                        <option value="0">الإجابة الصحيحة: الخيار 1</option>
+                        <option value="1">الإجابة الصحيحة: الخيار 2</option>
+                        <option value="2">الإجابة الصحيحة: الخيار 3</option>
+                        <option value="3">الإجابة الصحيحة: الخيار 4</option>
+                    </select>
+                    <input type="text" class="q-exp px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none text-sm" placeholder="توضيح الإجابة (اختياري)">
+                </div>
+            `;
+            list.appendChild(div);
+        }
+
+        function handleQuizPublish(e) {
+            e.preventDefault();
+            const title = document.getElementById('quizTitleInput').value.trim();
+            const category = document.getElementById('quizCategoryInput').value;
+            const duration = parseInt(document.getElementById('quizDurationInput').value, 10) || 10;
+            const items = document.querySelectorAll('.question-item');
+
+            const questions = Array.from(items).map(el => ({
+                text: el.querySelector('.q-text').value.trim(),
+                options: Array.from(el.querySelectorAll('.q-opt')).map(i => i.value.trim()),
+                correct: parseInt(el.querySelector('.q-correct').value, 10),
+                explanation: el.querySelector('.q-exp').value.trim()
+            }));
+
+            quizzes.unshift({ id: 'quiz-' + Date.now(), title, category, duration, questions });
+            saveData();
+            renderQuizzes();
+            document.getElementById('createQuizForm').reset();
+            document.getElementById('questionsBuilderList').innerHTML = '';
+            addQuestionField();
+            showToast('تم نشر الكويز بنجاح وهو متاح الآن للطلاب!');
+        }
+
+        // ==================== استيراد كويز بالكود (JSON / JS) ====================
+        function loadCodeQuizTemplate() {
+            document.getElementById('quizCodeTextarea').value = JSON.stringify(QUICK_CODE_TEMPLATE, null, 2);
+            validateAndPreviewCodeQuiz();
+        }
+
+        function clearCodeQuizInput() {
+            document.getElementById('quizCodeTextarea').value = '';
+            document.getElementById('codeValidationFeedback').classList.add('hidden');
+            document.getElementById('codeQuizPreviewBox').classList.add('hidden');
+        }
+
+        function parseQuizCodeInput(rawInput) {
+            const trimmed = (rawInput || '').trim();
+            if (!trimmed) {
+                throw new Error('يرجى إدخال كود JSON أو JavaScript أولاً.');
+            }
+
+            // إزالة إسناد متغير اختياري مثل: const quiz = ... ;
+            const cleaned = trimmed
+                .replace(/^(const|let|var)\s+[a-zA-Z_$][\w$]*\s*=\s*/i, '')
+                .replace(/;\s*$/, '');
+
+            let parsed;
+            try {
+                parsed = JSON.parse(cleaned);
+            } catch (_) {
+                // محاولة تقييم كائن JS بسيط بشكل معزول
+                const evaluator = new Function(`"use strict"; return (${cleaned});`);
+                parsed = evaluator();
+            }
+
+            const fallbackTitle = (document.getElementById('codeQuizFallbackTitle').value || '').trim() || 'اختبار مستورد بالكود';
+            const fallbackCategory = document.getElementById('codeQuizFallbackCategory').value || 'النحو';
+            const fallbackDuration = parseInt(document.getElementById('codeQuizFallbackDuration').value, 10) || 15;
+
+            let quizObj;
+            if (Array.isArray(parsed)) {
+                quizObj = {
+                    title: fallbackTitle,
+                    category: fallbackCategory,
+                    duration: fallbackDuration,
+                    questions: parsed
+                };
+            } else if (parsed && typeof parsed === 'object') {
+                quizObj = {
+                    title: (parsed.title || fallbackTitle).toString().trim(),
+                    category: (parsed.category || fallbackCategory).toString().trim(),
+                    duration: Number(parsed.duration) > 0 ? Number(parsed.duration) : fallbackDuration,
+                    questions: Array.isArray(parsed.questions) ? parsed.questions : []
+                };
+            } else {
+                throw new Error('يجب أن يكون الكود كائن اختبار أو مصفوفة أسئلة.');
+            }
+
+            if (!quizObj.title) {
+                throw new Error('عنوان الكويز مطلوب.');
+            }
+            if (!Array.isArray(quizObj.questions) || quizObj.questions.length === 0) {
+                throw new Error('يجب أن يحتوي الكويز على سؤال واحد على الأقل داخل questions.');
+            }
+
+            const normalizedQuestions = quizObj.questions.map((q, index) => {
+                const text = (q.text || q.question || q.q || '').toString().trim();
+                const options = Array.isArray(q.options) ? q.options.map(o => String(o).trim()).filter(Boolean) : [];
+                const correctRaw = q.correct !== undefined ? q.correct : q.answer;
+                const correct = Number(correctRaw);
+                const explanation = (q.explanation || q.exp || '').toString().trim();
+
+                if (!text) {
+                    throw new Error(`السؤال رقم ${index + 1} يفتقد إلى نص السؤال (text).`);
+                }
+                if (options.length < 2) {
+                    throw new Error(`السؤال رقم ${index + 1} يجب أن يحتوي على خيارين على الأقل (options).`);
+                }
+                if (!Number.isInteger(correct) || correct < 0 || correct >= options.length) {
+                    throw new Error(`رقم الإجابة الصحيحة (correct) في السؤال رقم ${index + 1} غير صالح.`);
+                }
+
+                return { text, options, correct, explanation };
+            });
+
+            return {
+                id: 'quiz-' + Date.now(),
+                title: quizObj.title,
+                category: quizObj.category,
+                duration: quizObj.duration,
+                questions: normalizedQuestions
+            };
+        }
+
+        function showCodeFeedback(message, isError = false) {
+            const box = document.getElementById('codeValidationFeedback');
+            box.textContent = message;
+            box.className = `p-4 rounded-2xl text-sm font-bold ${
+                isError
+                    ? 'bg-red-50 text-red-700 border border-red-300'
+                    : 'bg-emerald-50 text-emerald-800 border border-emerald-300'
+            }`;
+            box.classList.remove('hidden');
+        }
+
+        function validateAndPreviewCodeQuiz() {
+            const raw = document.getElementById('quizCodeTextarea').value;
+            const previewBox = document.getElementById('codeQuizPreviewBox');
+            const previewContent = document.getElementById('codeQuizPreviewContent');
+
+            try {
+                const quiz = parseQuizCodeInput(raw);
+                showCodeFeedback(`الكود صالح! تم التحقق من «${quiz.title}» (${quiz.questions.length} أسئلة، ${quiz.duration} دقائق).`, false);
+
+                previewContent.innerHTML = quiz.questions.map((q, i) => `
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        <p class="font-bold text-navy-900">${i + 1}. ${q.text}</p>
+                        <ul class="text-sm text-slate-700 space-y-1 pr-4 list-disc">
+                            ${q.options.map((opt, idx) => `
+                                <li class="${idx === q.correct ? 'text-emerald-700 font-extrabold' : ''}">
+                                    ${opt} ${idx === q.correct ? '(الإجابة الصحيحة)' : ''}
+                                </li>
+                            `).join('')}
+                        </ul>
+                        ${q.explanation ? `<p class="text-xs text-slate-500">التوضيح: ${q.explanation}</p>` : ''}
+                    </div>
+                `).join('');
+                previewBox.classList.remove('hidden');
+                return quiz;
+            } catch (err) {
+                previewBox.classList.add('hidden');
+                showCodeFeedback(err.message || 'تعذّر قراءة الكود.', true);
+                return null;
+            }
+        }
+
+        function saveCodeQuizToList() {
+            const quiz = validateAndPreviewCodeQuiz();
+            if (!quiz) {
+                showToast('صحّح أخطاء الكود أولاً قبل الحفظ.', 'error');
+                return;
+            }
+            quizzes.unshift(quiz);
+            saveData();
+            renderQuizzes();
+            renderAdminManageLists();
+            showToast(`تم حفظ الكويز «${quiz.title}» وإضافته للطلاب!`);
+        }
+
+        // ==================== إدارة المحتوى ====================
+        function renderAdminManageLists() {
+            const pdfContainer = document.getElementById('adminPdfList');
+            pdfContainer.innerHTML = pdfs.length ? pdfs.map(p => `
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 gap-3">
+                    <div class="truncate">
+                        <p class="font-bold text-navy-900 truncate">${p.title}</p>
+                        <p class="text-xs text-slate-500">${p.category} • ${p.size}</p>
+                    </div>
+                    <button onclick="deletePdf('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 font-bold text-xs shrink-0">حذف</button>
+                </div>
+            `).join('') : '<p class="text-sm text-slate-500">لا توجد ملفات.</p>';
+
+            const quizContainer = document.getElementById('adminQuizList');
+            quizContainer.innerHTML = quizzes.length ? quizzes.map(q => `
+                <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200 gap-3">
+                    <div class="truncate">
+                        <p class="font-bold text-navy-900 truncate">${q.title}</p>
+                        <p class="text-xs text-slate-500">${q.category} • ${q.questions.length} أسئلة</p>
+                    </div>
+                    <button onclick="deleteQuiz('${q.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 font-bold text-xs shrink-0">حذف</button>
+                </div>
+            `).join('') : '<p class="text-sm text-slate-500">لا توجد كويزات.</p>';
+        }
+
+        function deletePdf(id) {
+            pdfs = pdfs.filter(p => p.id !== id);
+            saveData();
+            renderPdfLibrary();
+            renderAdminManageLists();
+            showToast('تم حذف الملف من المكتبة.');
+        }
+
+        function deleteQuiz(id) {
+            quizzes = quizzes.filter(q => q.id !== id);
+            saveData();
+            renderQuizzes();
+            renderAdminManageLists();
+            showToast('تم حذف الكويز بنجاح.');
+        }
+    </script>
+</body>
+</html>
